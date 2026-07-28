@@ -4,7 +4,7 @@ import pickle
 import matplotlib.pyplot as plt
 
 
-# Page configuration
+
 
 st.set_page_config(
     page_title="Sleep Disorder Predictor",
@@ -12,7 +12,7 @@ st.set_page_config(
 )
 
 
-# Load saved files
+
 
 with open("models/all_models.pkl", "rb") as f:
     all_models = pickle.load(f)
@@ -42,7 +42,7 @@ st.write(
 
 
 
-# Model selection
+
 
 st.sidebar.header("⚙️ Model Settings")
 
@@ -62,7 +62,7 @@ st.sidebar.write(
 
 
 
-# User inputs
+
 
 col1, col2 = st.columns(2)
 
@@ -185,12 +185,12 @@ with col2:
 # Prediction
 
 if st.button(
-    "🔮 Predict",
+    "Predict",
     use_container_width=True
 ):
 
 
-    # Create empty dataframe with same features as training
+    
 
     input_data = pd.DataFrame(
         0,
@@ -199,7 +199,7 @@ if st.button(
     )
 
 
-    # Numerical features
+    
 
     input_data["Age"] = age
     input_data["Sleep Duration"] = sleep_duration
@@ -213,7 +213,7 @@ if st.button(
 
 
 
-    # BMI ordinal encoding
+    
 
     bmi_mapping = {
         "Normal": 0,
@@ -226,7 +226,7 @@ if st.button(
 
 
 
-    # Gender one-hot encoding
+    
 
     gender_column = "Gender_" + gender
 
@@ -236,7 +236,7 @@ if st.button(
 
 
 
-    # Occupation one-hot encoding
+    
 
     occupation_column = "Occupation_" + occupation
 
@@ -246,7 +246,7 @@ if st.button(
 
 
 
-    # Apply scaling if needed
+    
 
     if needs_scaling:
 
